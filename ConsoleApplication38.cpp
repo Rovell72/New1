@@ -37,8 +37,9 @@ public:
 
     int getExperience() const {
         time_t t = time(nullptr);
-        tm* now = localtime(&t);
-        int currentYear = now->tm_year + 1900;
+        tm now;
+        localtime_s(&now, &t);
+        int currentYear = now.tm_year + 1900;
         return currentYear - yearStart;
     }
 
